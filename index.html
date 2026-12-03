@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tessa Beauty Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e6;--card:#fffaf0;--ink:#2b1d14;--mute:#7a6757;--gold:#b8924a;--gold2:#e3c98b;--line:#e4d6bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d140e;--card:#2a1d14;--ink:#f5ecda;--mute:#b9a58d;--line:#43301f}}
+:root[data-theme=dark]{--bg:#1d140e;--card:#2a1d14;--ink:#f5ecda;--mute:#b9a58d;--line:#43301f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,9vw,5.2rem)}h2{font-size:clamp(1.8rem,5vw,2.8rem)}h3{font-size:1.25rem}
+.bar{background:var(--ink);color:var(--gold2);text-align:center;font-size:.85rem;padding:.4rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Bodoni Moda',serif;font-size:1.3rem;letter-spacing:.12em;text-decoration:none;color:var(--ink)}.logo b{color:var(--gold);font-weight:400}
+nav{display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none}nav a{color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap;padding:.3rem 0;border-bottom:2px solid transparent}nav a.on{border-color:var(--gold)}
+main{max-width:1080px;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 1rem Figtree,sans-serif;padding:.85rem 1.5rem;border-radius:99px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2b1d14;text-decoration:none;min-height:44px}
+.btn.alt{background:none;border:1.5px solid var(--gold);color:var(--ink)}
+.hero{display:grid;gap:2rem;align-items:center;padding:2rem 0;grid-template-columns:1fr}
+@media(min-width:800px){.hero{grid-template-columns:1.2fr 1fr}}
+.hero p{max-width:34em;color:var(--mute)}.row{display:flex;gap:.8rem;flex-wrap:wrap}
+.stage{perspective:800px;height:300px;display:grid;place-items:center}
+.orb{position:relative;width:220px;height:220px;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.orb i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 40px #b8924a55,inset 0 0 30px #e3c98b55}
+.orb i:nth-child(2){transform:rotateY(60deg)}.orb i:nth-child(3){transform:rotateY(120deg)}.orb i:nth-child(4){transform:rotateX(90deg);border-color:var(--gold2)}
+.orb em{position:absolute;inset:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7de,var(--gold) 60%,#6b4a1c);box-shadow:0 30px 40px #0004}
+@keyframes spin{to{transform:rotateY(360deg) rotateX(20deg)}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.1rem;display:flex;flex-direction:column;gap:.4rem}
+.card .ph{height:110px;border-radius:4px;background:linear-gradient(135deg,var(--gold2),var(--line));display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-size:2.4rem;color:var(--gold)}
+.meta{color:var(--mute);font-size:.9rem}.price{font-weight:600;color:var(--gold)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.tabs button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:.45rem 1rem;cursor:pointer;font:inherit;min-height:40px}.tabs button.on{background:var(--ink);color:var(--bg)}
+form{display:grid;gap:.9rem;max-width:520px}label{display:grid;gap:.25rem;font-weight:500}
+input,select,textarea{font:inherit;padding:.7rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+.slots{display:flex;gap:.5rem;flex-wrap:wrap}.slots button{padding:.55rem .9rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.slots button.on{background:var(--gold);color:#2b1d14}.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.err{color:#b3261e;font-size:.9rem}.ok{background:var(--card);border:1px solid var(--gold);padding:1rem;border-radius:6px}
+#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.2rem;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}#toast.show{opacity:1}
+footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;color:var(--mute);font-size:.9rem}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
+.wrap{overflow-x:auto}
+</style></head><body>
+<div class="bar">Sample studio for demonstration. Contact details are fictional and editable.</div>
+<header><a class="logo" href="#home">TESSA <b>&#10022;</b> BEAUTY STUDIO</a>
+<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#book">Book</a><a href="#shop">Shop</a><a href="#cart">Cart <span id="cc">0</span></a><a href="#contact">Contact</a></nav></header>
+<main id="app"></main>
+<footer>Tessa Beauty Studio, Abeokuta, Ogun State, Nigeria. Sample address, phone and hours are placeholders.</footer>
+<div id="toast" role="status"></div>
+<script>
+const S=[
+["Hair","Knotless braids","Lightweight, neat braids with a natural root.",35000,300],
+["Hair","Box braids","Classic parted braids in your chosen length.",30000,270],
+["Hair","Wig installation","Secure fit, clean hairline and styling.",15000,90],
+["Hair","Hair treatment","Deep conditioning for strength and shine.",12000,60],
+["Nails","Gel manicure","Shaped, buffed and finished in gel.",8000,60],
+["Nails","Acrylic set","Full set with your preferred shape and length.",15000,120],
+["Makeup","Bridal makeup","Long-wear glam with a trial consultation.",60000,150],
+["Makeup","Event makeup","Polished looks for parties and photoshoots.",25000,75],
+["Lashes","Hybrid lashes","Mix of classic and volume lashes.",18000,120],
+["Lashes","Brow styling","Shaping and grooming for a defined brow.",5000,30],
+["Skincare","Signature facial","Cleanse, exfoliate, mask and massage.",20000,75],
+["Skincare","Skin cleansing","A deep clean for clear, fresh skin.",10000,45]
+].map((s,i)=>({id:i,cat:s[0],name:s[1],desc:s[2],price:s[3],mins:s[4]}));
+const P=[["Wigs","Silk-press bob wig",85000],["Hair","Argan hair oil",9500],["Skincare","Vitamin C serum",14000],["Nails","Gel polish trio",7500],["Makeup","Satin lip set",11000],["Hair","Satin bonnet",4500]].map((p,i)=>({id:i,cat:p[0],name:p[1],price:p[2],stock:[3,20,8,15,0,30][i]}));
+const STAFF=["Tessa Adeyemi","Funmi Bello","Chidi Okoro"];
+const ngn=n=>"₦"+n.toLocaleString("en-NG");
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=ld("cart",{}),bookings=ld("bk",[]);
+const $=s=>document.querySelector(s),app=$("#app");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+function cnt(){$("#cc").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const svc=s=>`<div class="card"><div class="ph">${s.name[0]}</div><h3>${s.name}</h3><div class="meta">${s.cat} · ${s.mins} min</div><p>${s.desc}</p><div class="price">${ngn(s.price)}</div><a class="btn alt" href="#book/${s.id}">Book this</a></div>`;
+const views={
+home(){app.innerHTML=`<section class="hero"><div><h1>Beauty with presence.</h1><p>Braids, wigs, nails, makeup, lashes and skincare in Abeokuta. Choose a service, pick your stylist and reserve a time in a minute.</p><div class="row"><a class="btn" href="#book">Book an appointment</a><a class="btn alt" href="#services">Explore services</a></div></div><div class="stage" aria-hidden="true"><div class="orb"><i></i><i></i><i></i><i></i><em></em></div></div></section>
+<h2>Signature treatments</h2><div class="grid">${[0,6,10].map(i=>svc(S[i])).join("")}</div>
+<h2 style="margin-top:2.5rem">From the shop</h2><div class="grid">${P.slice(0,3).map(prod).join("")}</div>`;bindShop()},
+services(f="All"){const cats=["All",...new Set(S.map(s=>s.cat))];app.innerHTML=`<h2>Services</h2><div class="tabs">${cats.map(c=>`<button class="${c==f?"on":""}" data-c="${c}">${c}</button>`).join("")}</div><div class="grid">${S.filter(s=>f=="All"||s.cat==f).map(svc).join("")}</div>`;app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>views.services(b.dataset.c))},
+book(id){const sid=id!==undefined&&S[id]?+id:0;app.innerHTML=`<h2>Book an appointment</h2><form id="bf" novalidate>
+<label>Service<select id="bs">${S.map(s=>`<option value="${s.id}" ${s.id==sid?"selected":""}>${s.name} (${ngn(s.price)}, ${s.mins} min)</option>`).join("")}</select></label>
+<label>Stylist<select id="bst">${STAFF.map(s=>`<option>${s}</option>`).join("")}</select></label>
+<label>Date<input type="date" id="bd"></label><div><b>Available times</b><div class="slots" id="sl"></div><div class="err" id="e-t"></div></div>
+<label>Your name<input id="bn" autocomplete="name"><span class="err" id="e-n"></span></label>
+<label>Phone<input id="bp" type="tel" autocomplete="tel" placeholder="0801 234 5678"><span class="err" id="e-p"></span></label>
+<label>Special instructions<textarea id="bi" rows="3"></textarea></label><button class="btn" type="submit">Confirm booking</button></form><div id="res"></div>
+<h2 style="margin-top:2.5rem">My appointments</h2><div id="mine"></div>`;
+const d=$("#bd"),today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);d.min=today;d.value=today;let time="";
+const taken=(st,dt)=>bookings.filter(b=>b.staff==st&&b.date==dt&&b.status!="Cancelled");
+const slots=()=>{const sv_=S[$("#bs").value],st=$("#bst").value,dt=d.value;time="";const need=Math.ceil(sv_.mins/60);
+$("#sl").innerHTML=[9,10,11,12,13,14,15,16].filter(h=>h+need<=18).map(h=>{const clash=taken(st,dt).some(b=>{const bh=+b.time.slice(0,2),bn=Math.ceil(S[b.sid].mins/60);return h<bh+bn&&bh<h+need});const past=dt==today&&h<=new Date().getHours();return `<button type="button" data-h="${h}" ${clash||past?"disabled":""}>${h}:00</button>`}).join("")||"<span class='meta'>No slots fit this service today.</span>";
+$("#sl").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#sl").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");time=String(b.dataset.h).padStart(2,"0")+":00"})};
+["bs","bst","bd"].forEach(i=>$("#"+i).onchange=slots);slots();
+const list=()=>{const m=bookings.filter(b=>b.status!="Cancelled");$("#mine").innerHTML=m.length?`<div class="wrap"><table><tr><th>Ref</th><th>Service</th><th>When</th><th></th></tr>${m.map(b=>`<tr><td>${b.ref}</td><td>${esc(S[b.sid].name)}<br><span class="meta">${esc(b.staff)}</span></td><td>${b.date}<br>${b.time}</td><td><button class="btn alt" data-r="${b.ref}">Cancel</button></td></tr>`).join("")}</table></div>`:`<p class="meta">No appointments yet. Book one above.</p>`;
+$("#mine").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{bookings.find(x=>x.ref==b.dataset.r).status="Cancelled";sv("bk",bookings);list();slots();toast("Booking cancelled")})};list();
+$("#bf").onsubmit=e=>{e.preventDefault();const n=$("#bn").value.trim(),p=$("#bp").value.replace(/[\s-]/g,"");let ok=true;
+$("#e-n").textContent=n.length<2?(ok=false,"Enter your name."):"";$("#e-p").textContent=/^(\+234|0)\d{10}$/.test(p)||/^\+234\d{10}$/.test(p)?"":(ok=false,"Enter a valid Nigerian phone number.");$("#e-t").textContent=time?"":(ok=false,"Choose a time.");if(!ok)return;
+const sid=+$("#bs").value,st=$("#bst").value;if(taken(st,d.value).some(b=>b.time==time)){toast("That time was just taken");slots();return}
+const b={ref:"TBS-"+Math.random().toString(36).slice(2,8).toUpperCase(),sid,staff:st,date:d.value,time,name:n,phone:p,note:$("#bi").value.trim(),status:"Pending"};bookings.push(b);sv("bk",bookings);
+$("#res").innerHTML=`<div class="ok"><h3>Booking received</h3><p>Reference <b>${b.ref}</b>. ${esc(S[sid].name)} with ${esc(st)} on ${b.date} at ${time}. Status: pending confirmation.</p></div>`;toast("Booking submitted");list();slots();$("#bf").reset();d.value=b.date}},
+shop(){app.innerHTML=`<h2>Beauty shop</h2><div class="grid">${P.map(prod).join("")}</div>`;bindShop()},
+cart(){const ids=Object.keys(cart).filter(k=>P[k]);const sub=ids.reduce((a,k)=>a+P[k].price*cart[k],0),fee=ids.length?3500:0;
+app.innerHTML=`<h2>Your cart</h2>${ids.length?`<div class="wrap"><table>${ids.map(k=>`<tr><td>${P[k].name}</td><td>${ngn(P[k].price)}</td><td><button class="btn alt" data-q="${k}" data-d="-1">−</button> ${cart[k]} <button class="btn alt" data-q="${k}" data-d="1">+</button></td></tr>`).join("")}</table></div><p>Subtotal ${ngn(sub)}<br>Delivery ${ngn(fee)}<br><b>Total ${ngn(sub+fee)}</b></p><button class="btn" id="co">Place order request</button><p class="meta">Online payment is not connected yet. Paystack will be verified server-side once the backend is added.</p>`:`<p>Your cart is empty. <a href="#shop">Browse the shop</a>.</p>`}<div id="res"></div>`;
+app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const k=b.dataset.q,n=(cart[k]||0)+ +b.dataset.d;if(n<=0)delete cart[k];else if(n<=P[k].stock)cart[k]=n;else toast("Only "+P[k].stock+" in stock");sv("cart",cart);cnt();views.cart()});
+const co=$("#co");if(co)co.onclick=()=>{cart={};sv("cart",cart);cnt();views.cart();$("#res").innerHTML=`<div class="ok"><h3>Order request saved</h3><p>Reference TBO-${Math.random().toString(36).slice(2,8).toUpperCase()}. Payment is pending until Paystack is connected.</p></div>`}},
+contact(){app.innerHTML=`<h2>Visit us</h2><div class="grid"><div class="card"><h3>Tessa Beauty Studio</h3><p>Abeokuta, Ogun State, Nigeria<br><span class="meta">Sample location, editable</span></p><p>Mon to Sat, 9:00 to 18:00<br>Sunday closed</p><p>Phone: 0800 000 0000 (fictional)</p><a class="btn" href="https://wa.me/2348000000000">Chat on WhatsApp</a></div><div class="card"><h3>Send a message</h3><form id="cf" novalidate><label>Name<input id="cn"></label><label>Message<textarea id="cm" rows="4"></textarea></label><button class="btn">Send</button></form></div></div>`;
+$("#cf").onsubmit=e=>{e.preventDefault();if(!$("#cn").value.trim()||$("#cm").value.trim().length<5){toast("Add your name and a message");return}toast("Message sent (demo)");e.target.reset()}}};
+function prod(p){return `<div class="card"><div class="ph">${p.name[0]}</div><h3>${p.name}</h3><div class="meta">${p.cat} · ${p.stock?p.stock+" in stock":"Sold out"}</div><div class="price">${ngn(p.price)}</div><button class="btn alt" data-a="${p.id}" ${p.stock?"":"disabled"}>Add to cart</button></div>`}
+function bindShop(){app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const k=b.dataset.a,n=(cart[k]||0)+1;if(n>P[k].stock){toast("Only "+P[k].stock+" in stock");return}cart[k]=n;sv("cart",cart);cnt();toast("Added to cart")})}
+function route(){const[h,a]=(location.hash.slice(1)||"home").split("/");const v=views[h]||views.home;v(a);document.querySelectorAll("nav a").forEach(l=>l.classList.toggle("on",l.getAttribute("href")=="#"+h));window.scrollTo(0,0)}
+addEventListener("hashchange",route);cnt();route();
+</script></body></html>
